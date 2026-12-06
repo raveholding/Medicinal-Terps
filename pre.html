@@ -323,7 +323,7 @@ html[data-theme=dark] svg rect[fill="#111113"]{fill:#e9e9ee}html[data-theme=dark
 html[data-theme=dark] .legal{color:#d0d0d8}
 html[data-theme=dark] [style*="background:#faf9f5"]{background:#202027!important}
 html[data-theme=dark] .pali:hover,html[data-theme=dark] .pali.on{background:#2e2a14}
-html[data-theme=dark] .toast{background:#f1f1f4;color:#111113}html[data-theme=dark] .rc,html[data-theme=dark] .cd.on{background:#000}html[data-theme=dark] .credit{background:#09090b}
+html[data-theme=dark] .cartbar{color:#111113}html[data-theme=dark] .toast{background:#f1f1f4;color:#111113}html[data-theme=dark] .rc,html[data-theme=dark] .cd.on{background:#000}html[data-theme=dark] .credit{background:#09090b}
 html[data-theme=dark] .qrbox,html[data-theme=dark] .qrbox svg{background:#fff;border-radius:10px}
 /* ===== v3.5 · Recursos Humanos ===== */
 @media (min-width:768px){.s5,.s7{grid-column:span 6}}
@@ -420,6 +420,38 @@ html[data-theme=dark] .cfg-dirty,html[data-theme=dark] .cfg-n.warn{background:#3
 .instauth{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);text-align:center}
 .instauth .instb{width:100%;border:1px solid var(--line)}
 .inststeps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;line-height:1.45}
+/* Apariencia: tema y tamaño de letra */
+.ap-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0}.ap-row+.ap-row{border-top:1px solid var(--line)}.ap-k{font-weight:700}
+.ap-g{display:inline-flex;gap:6px;flex-wrap:wrap}
+.ap-b{min-height:40px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+.ap-b[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#111113}
+.ap-b:focus-visible{outline:2px solid var(--m);outline-offset:2px}
+html[data-fz="0"] #view,html[data-fz="0"] .mb{zoom:.92}
+html[data-fz="2"] #view,html[data-fz="2"] .mb{zoom:1.12}
+/* barra inferior y hoja «Más» (celular y tablet) */
+#mvTab{display:none}
+@media (max-width:1023px){
+#mvTab{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:repeat(var(--mv-n,5),minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(17,17,19,.08)}
+#mvTab button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;border:0;background:transparent;color:var(--mut);font:inherit;font-size:11.5px;font-weight:650;border-radius:14px;padding:4px 2px;cursor:pointer;min-width:0}
+#mvTab button svg{width:22px;height:22px}
+#mvTab button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mvTab button.on{background:var(--y2);color:var(--ink)}
+#mvTab button:focus-visible{outline:2px solid var(--m);outline-offset:-2px}
+body:not(.kiosk) #view{padding-bottom:84px}
+body:not(.kiosk) .cartbar{bottom:calc(72px + env(safe-area-inset-bottom))}
+body:not(.kiosk) .toast{bottom:150px}
+body.kiosk #mvTab,body.navopen #mvTab{display:none}
+}
+@media (min-width:1024px){#mvTab{display:none!important}}
+.mvc{border:1px solid var(--line);border-radius:18px;padding:12px;margin:10px 0 4px}
+.mvu{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.mvr{display:flex;flex-wrap:wrap;gap:8px}
+.mvg{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:16px 0 6px}
+.mvgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mvi{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:inherit;font:inherit;font-weight:650;font-size:14px;text-align:left;cursor:pointer}
+.mvi svg{width:20px;height:20px;flex:none}
+.mvi span{min-width:0;overflow-wrap:anywhere}
+@media (min-width:768px){.mvgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media print{body *{visibility:hidden}.printable,.printable *{visibility:visible}.printable{position:absolute;left:0;top:0;width:100%}.no-p{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>

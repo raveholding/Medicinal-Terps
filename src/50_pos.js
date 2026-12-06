@@ -37,13 +37,13 @@ function lineEditor(l,i){
  return '<div style="grid-column:1/-1;border-top:1px dashed var(--line);padding-top:8px"><div class="g2" style="grid-template-columns:repeat(3,1fr);gap:8px"><div><label style="margin-top:0">Cantidad'+(l.unit==='g'?' (g)':'')+'</label><input class="num" type="number" inputmode="decimal" step="any" min="0" data-in="lineEdit" data-ch="lineEdit" data-f="q" data-i="'+i+'" value="'+l.qty+'" placeholder="0" id="le_q"></div><div><label style="margin-top:0">Donación sugerida unit.</label><input class="num" type="number" inputmode="decimal" step="any" min="0" data-in="lineEdit" data-ch="lineEdit" data-f="p" data-i="'+i+'" value="'+l.price+'" placeholder="0" id="le_p"></div><div><label style="margin-top:0">Importe</label><input class="num" type="number" inputmode="decimal" step="any" min="0" data-in="lineEdit" data-ch="lineEdit" data-f="a" data-i="'+i+'" value="'+l.amount+'" placeholder="0" id="le_a"></div></div><div class="row" style="margin-top:8px"><button class="btn g sm" data-a="lineStep" data-i="'+i+'" data-d="-1" aria-label="Menos">−</button><button class="btn g sm" data-a="lineStep" data-i="'+i+'" data-d="1" aria-label="Más">+</button><span class="sp"></span><button class="btn g sm" data-a="lineDel" data-i="'+i+'">'+ic('trash')+'Quitar</button></div></div>'}
 function linesHtml(){
  if(!POS.lines.length)return'<p class="sub" style="padding:14px 0">Tocá un producto o escaneá un código para empezar.</p>';
- return POS.lines.map((l,i)=>'<div class="line'+(i===POS.sel?' on':'')+'"><div data-a="selLine" data-i="'+i+'" style="grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;cursor:pointer"><div style="min-width:0"><div class="nm">'+esc(l.name)+'</div><div class="sub">'+qty(l.qty,l.unit)+' × '+money(l.price)+(l.lote?' · lote '+esc(l.lote):'')+(l.price!==l.list?' <span class="badge warn">importe modificado</span>':'')+'</div></div><div class="b" style="white-space:nowrap">'+money(l.amount)+'</div></div>'+(i===POS.sel?lineEditor(l,i):'')+'</div>').join('')}
+ return POS.lines.map((l,i)=>'<div class="line'+(i===POS.sel?' on':'')+'"><div data-a="selLine" data-i="'+i+'" style="grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;cursor:pointer"><div style="min-width:0"><div class="nm">'+esc(l.name)+'</div><div class="sub">'+qty(l.qty,l.unit)+' × '+money(l.price)+(l.lote?' · lote '+esc(l.lote):'')+(l.promo?' <span class="badge ok">'+esc(l.promo)+'</span>':(l.price!==l.list?' <span class="badge warn">importe modificado</span>':''))+'</div></div><div class="b" style="white-space:nowrap">'+money(l.amount)+'</div></div>'+(i===POS.sel?lineEditor(l,i):'')+'</div>').join('')}
 function fcBtn(){if(!S.org.facturaC)return'';const on=POS.fc;return '<button class="sw" style="'+(on?'background:var(--m);color:#fff':'background:#e8e6dc;color:#333')+'" data-a="posFc">'+(on?'Con Factura C (F8)':'Sin Factura C (F8)')+'</button>'}
 function rightHtml(){
  const fb=[['Efectivo (F1)','posPay','efectivo','y'],['Tarjeta débito (F2)','posPay','debito',''],['Tarjeta crédito (F3)','posPay','credito',''],['Cuenta corriente (F4)','posPay','cc',''],['Anular / nota de crédito (F5)','posNC','','g'],['Reintegro (F6)','posRefund','','g'],['Borrar operación (F7)','posClear','','g'],['Con/Sin Factura C (F8)','posFc','','g'],['Cantidad (F9)','posQty','','g'],['Modificar importe (F10)','posPrice','','g'],['Buscar producto (F11)','posFind','','g'],['Registrar (F12)','posCobrar','','m']];
  return '<div class="row" style="margin-bottom:6px"><b style="font-size:17px">Entrega</b><span class="sp"></span>'+fcBtn()+'</div><div class="row" style="margin-bottom:8px"><button class="btn g sm" data-a="posRec">'+ic('users')+esc(recLabel(POS.rec))+'</button></div><div id="plines" style="max-height:34vh;overflow:auto">'+linesHtml()+'</div><div class="row" style="justify-content:space-between;margin:12px 0 4px;font-size:22px;font-weight:800;letter-spacing:-.8px"><span>Donación sugerida</span><span id="ptot">'+money(posTotal())+'</span></div>'+
  '<div class="fbar">'+fb.map(b=>'<button class="btn '+b[3]+'" style="min-height:48px;font-size:13px;padding:6px 8px" data-a="'+b[1]+'" data-id="'+b[2]+'">'+b[0]+'</button>').join('')+'</div>'+
- '<div class="row" style="margin-top:10px"><button class="btn g sm sp" data-a="cashIn">'+ic('plus')+'Ingreso de efectivo</button><button class="btn g sm sp" data-a="cashOut">'+ic('download')+'Egreso de efectivo</button></div>'}
+ '<div class="row" style="margin-top:10px"><button class="btn g sm sp" data-a="posPromo">'+ic('tag')+'Promociones'+(promoList().some(promoVigente)?' ('+promoList().filter(promoVigente).length+')':'')+'</button></div><div class="row" style="margin-top:8px"><button class="btn g sm sp" data-a="cashIn">'+ic('plus')+'Ingreso de efectivo</button><button class="btn g sm sp" data-a="cashOut">'+ic('download')+'Egreso de efectivo</button></div>'}
 function posDraw(){const r=$('#posR');if(r)r.innerHTML=rightHtml();const pb=$('#pbtot');if(pb)pb.textContent=money(posTotal());posCli()}
 A.posGo=()=>{const r=$('#posR');if(r)r.scrollIntoView({behavior:'smooth'})};
 VIEWS.vender={t:'Dispensar',r(){
@@ -86,8 +86,8 @@ function lineSet(i,f,v){
  const l=POS.lines[i];if(!l||!(v>0)||!isFinite(v))return false;
  const p=pById(l.pid);
  if(f==='q'){if(l.unit!=='g'&&!Number.isInteger(v))return false;if(p&&!p.service&&posQtyInCart(l.pid,i)+v>p.stock)return false;l.qty=r3(v);l.amount=r2(l.qty*l.price)}
- else if(f==='p'){l.price=r4(v);l.amount=r2(l.qty*l.price)}
- else{if(l.unit==='g'){const nq=r3(v/l.price);if(!(nq>0))return false;if(p&&!p.service&&posQtyInCart(l.pid,i)+nq>p.stock)return false;l.qty=nq}else l.price=r4(v/l.qty);l.amount=r2(l.qty*l.price)}
+ else if(f==='p'){l.price=r4(v);l.amount=r2(l.qty*l.price);l.promo=''}
+ else{if(l.unit==='g'){const nq=r3(v/l.price);if(!(nq>0))return false;if(p&&!p.service&&posQtyInCart(l.pid,i)+nq>p.stock)return false;l.qty=nq}else l.price=r4(v/l.qty);l.amount=r2(l.qty*l.price);l.promo=''}
  return true}
 IN.lineEdit=el=>{
  const i=+el.dataset.i,f=el.dataset.f,l=POS.lines[i];if(!l)return;
@@ -95,7 +95,7 @@ IN.lineEdit=el=>{
  const set=(id,val)=>{const x=$('#'+id);if(x&&x!==el)x.value=val};
  set('le_q',l.qty);set('le_p',l.price);set('le_a',l.amount);
  const pt=$('#ptot');if(pt)pt.textContent=money(posTotal());
- const nodes=$$('#plines .line')[i];if(nodes){const sub=nodes.querySelector('.sub');if(sub)sub.innerHTML=qty(l.qty,l.unit)+' × '+money(l.price)+(l.lote?' · lote '+esc(l.lote):'')+(l.price!==l.list?' <span class="badge warn">importe modificado</span>':'');const b=nodes.querySelector('.b');if(b)b.textContent=money(l.amount)}
+ const nodes=$$('#plines .line')[i];if(nodes){const sub=nodes.querySelector('.sub');if(sub)sub.innerHTML=qty(l.qty,l.unit)+' × '+money(l.price)+(l.lote?' · lote '+esc(l.lote):'')+(l.promo?' <span class="badge ok">'+esc(l.promo)+'</span>':(l.price!==l.list?' <span class="badge warn">importe modificado</span>':''));const b=nodes.querySelector('.b');if(b)b.textContent=money(l.amount)}
  posCli()};
 CH.lineEdit=el=>{
  const i=+el.dataset.i,f=el.dataset.f,l=POS.lines[i];if(!l)return;const v=el.valueAsNumber;
@@ -240,7 +240,7 @@ async function posConfirm(){
   const p=pById(l.pid);if(!p){toast('Producto inexistente: '+l.name);return}
   if(!(l.qty>0)||!(l.price>0)){toast('Cantidad e importe deben ser mayores a cero');return}
   if(!p.service&&posQtyInCart(l.pid,-1)>p.stock){toast('Stock insuficiente: '+p.name);return}
-  items.push({pid:l.pid,name:l.name,unit:l.unit,qty:r3(l.qty),price:l.price,list:l.list,cost:l.cost,amount:r2(l.qty*l.price),lote:p.lote||'',vence:p.vence||''})}
+  items.push({pid:l.pid,name:l.name,unit:l.unit,qty:r3(l.qty),price:l.price,list:l.list,cost:l.cost,amount:r2(l.qty*l.price),lote:p.lote||'',vence:p.vence||'',promo:l.promo||''})}
  const sug=r2(items.reduce((a,i)=>a+i.amount,0));
  let recv=null;const efA=sumOf('efectivo');
  if(efA>0&&!POS.split&&POS.recv===''){toast('Escribí el importe recibido en efectivo (o tocá «Justo»).');const i=$('#rcv');if(i)i.focus();return}
@@ -263,7 +263,7 @@ async function posConfirm(){
  const sale={id:uid(),n,t:now(),caja:S.cash.open?S.cash.open.id:null,user:SES.name,dev,items,sugerido:sug,total:don,cc:ccAmt,mon:monAmt,pays,pay:don>0?(pays.length===1?pays[0].m:'mixto'):'-',recv,vuelto:recv!=null?r2(recv-efA):0,cu:cyO?{id:cyO.id,codigo:cyO.codigo||'',nombre:cyO.nombre,lote:cyO.lote||'',variedad:cyO.variedad||''}:null,rec:{kind:POS.rec.kind,socioId:POS.rec.kind==='paciente'?POS.rec.socioId:'',nombre:POS.rec.kind==='paciente'?(S.socios.find(x=>x.id===POS.rec.socioId)||{}).name||'':POS.rec.nombre,docTipo:rd.doc?rd.tipo:'',doc:rd.doc||''},socioId:POS.rec.kind==='paciente'?POS.rec.socioId:'',rubro:rub,doc:fc?'factura_c':'comprobante',fc:fcd,cae:null,voided:false};
  const cust=sale.socioId?S.socios.find(x=>x.id===sale.socioId):null;
  for(const it of items){const p=pById(it.pid);if(!p.service){p.stock=r3(p.stock-it.qty);S.stockMoves.push({id:uid(),t:now(),pid:p.id,delta:-it.qty,reason:'Entrega '+n,user:SES.name,dev})}
-  if(it.price!==it.list)audit('importe_entrega',{entrega:n,producto:it.name,sugerida:it.list,aplicado:it.price});
+  if(it.price!==it.list)audit('importe_entrega',{entrega:n,producto:it.name,sugerida:it.list,aplicado:it.price,promo:it.promo||''});
   if(p.membership&&cust){const base=cust.cuotaHasta&&cust.cuotaHasta>today()?new Date(cust.cuotaHasta+'T12:00:00').getTime():now();cust.cuotaHasta=dkey(base+it.qty*(S.org.cuotaDias||30)*864e5)}}
  S.sales.push(sale);audit('entrega',{n,sugerida:sug,donacion:don,a_cuenta:ccAmt,monedero:monAmt,pago:payLabel(sale),rubro:rub?rub.name:'-',comprobante:sale.doc,receptor:recLabel(POS.rec),ciclo:cyO?(cyO.codigo||cyO.nombre):''});
  for(const p of pays)if(p.sc)audit('cobro_sin_comprobante',{entrega:n,medio:p.m,monto:p.a,motivo:p.sc});

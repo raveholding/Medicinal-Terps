@@ -7,12 +7,27 @@ A.navGrp=el=>{const k=el.dataset.g;NAVC[k]=!NAVC[k];try{localStorage.setItem('te
  const g=el.closest('.ngrp');if(g){g.classList.toggle('shut',!!NAVC[k]);g.classList.remove('peek')}el.setAttribute('aria-expanded',String(!NAVC[k]))};
 
 /* ---------- tema ---------- */
-let THEME='light';try{THEME=localStorage.getItem('terps_theme')==='dark'?'dark':'light'}catch(e){}
-function themeApply(){const dark=THEME==='dark'&&ROUTE&&ROUTE.n==='panel';document.documentElement.dataset.theme=dark?'dark':'light';
+let THEME='light',FZ=1;try{const t=localStorage.getItem('terps_theme');THEME=t==='dark'||t==='system'?t:'light';const z=localStorage.getItem('terps_fz');FZ=z==='0'?0:z==='2'?2:1}catch(e){}
+const MQD=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+const themeDark=()=>THEME==='dark'||(THEME==='system'&&!!(MQD&&MQD.matches));
+function themeApply(){const dark=themeDark()&&ROUTE&&ROUTE.n==='panel';document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.dataset.fz=ROUTE&&ROUTE.n==='panel'?String(FZ):'1';
  const b=$('#thbtn');if(b){b.innerHTML=ic(dark?'sun':'moon');b.setAttribute('aria-label',dark?'Pasar a tema claro':'Pasar a tema oscuro');b.title=b.getAttribute('aria-label')}
  const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.setAttribute('content',dark?'#111113':'#F4CE00')}
-A.theme=()=>{THEME=THEME==='dark'?'light':'dark';try{localStorage.setItem('terps_theme',THEME)}catch(e){}themeApply()};
+if(MQD&&MQD.addEventListener)MQD.addEventListener('change',()=>{if(THEME==='system')themeApply()});
+function themeSet(v){THEME=v;try{localStorage.setItem('terps_theme',THEME)}catch(e){}themeApply();aparSync()}
+A.theme=()=>themeSet(themeDark()?'light':'dark');
 A.themeM=()=>{closeModal();A.theme()};
+/* ---------- Apariencia: tema y tamaño de letra (se guardan en este equipo) ---------- */
+const FZ_L=['Pequeña','Mediana','Grande'];
+function fzSet(v){FZ=v;try{localStorage.setItem('terps_fz',String(v))}catch(e){}themeApply();aparSync()}
+function aparHtml(){
+ const T={light:'Claro',dark:'Oscuro',system:'Sistema'};
+ return '<div class="ap-row"><span class="ap-k">Tema</span><div class="ap-g" role="group" aria-label="Tema">'+['light','dark','system'].map(k=>'<button type="button" class="ap-b" data-a="aparTema" data-v="'+k+'" aria-pressed="'+(THEME===k)+'">'+T[k]+'</button>').join('')+'</div></div>'+
+  '<div class="ap-row"><span class="ap-k">Tamaño de letra</span><div class="ap-g" role="group" aria-label="Tamaño de letra">'+FZ_L.map((t,i)=>'<button type="button" class="ap-b" data-a="aparFz" data-v="'+i+'" aria-pressed="'+(FZ===i)+'">'+t+'</button>').join('')+'</div></div>'+
+  '<p class="sub" style="margin:8px 0 0">Se guarda en <b>este equipo</b>: cada computadora o celular puede tener el suyo. «Sistema» sigue el modo claro u oscuro del equipo. El sitio público no cambia.</p>'}
+function aparSync(){document.querySelectorAll('[data-a=aparTema]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===THEME)));document.querySelectorAll('[data-a=aparFz]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===FZ)))}
+A.aparTema=el=>themeSet(el.dataset.v);
+A.aparFz=el=>fzSet(+el.dataset.v);
 
 /* ---------- ayuda de una línea ---------- */
 const VHELP={

@@ -1,10 +1,17 @@
-# Medicinal Terps · Sistema VB (v3.6)
+# Medicinal Terps · Sistema VB (v3.7)
 
 Sistema de gestión de **Terpenos Medicinales – Asociación Civil** (Organización Cannábica Medicinal de Salta): sitio público + panel interno en **un solo `index.html`** (HTML5/PWA), con nube opcional en **Supabase (región São Paulo)**.
 
 - Sitio: https://raveholding.github.io/Medicinal-Terps/
 - Panel: botón «Acceso del equipo» (`#/acceso`) o **doble clic (doble toque en el celular) sobre el logo** del sitio.
 - Vocabulario de ONG en toda la interfaz: *socios/pacientes, entrega, donación voluntaria, donación sugerida*.
+
+## Novedades v3.7 (2026-12-05) · Promociones, celular y apariencia
+Mejoras de Cannabismática y de las demos de ONG de Sistema VB, adaptadas a esta organización. No cambia ningún dato ni la base de datos.
+- **Promociones y descuentos al dispensar:** botón **Promociones** en el cobro (también en el celular). Se crean, editan, pausan o borran sin salir de la entrega, por porcentaje o monto por unidad, para toda la entrega, una categoría o un producto, con fechas opcionales. **Aplicar** descuenta los productos que correspondan usando el mismo mecanismo de «Modificar importe» (importe marcado como modificado, con el nombre de la promoción, y registrado en auditoría), así que stock, caja y comprobantes no cambian. Las membresías no entran. Se guardan en la configuración de la organización: en la nube la escribe sólo un administrador (quien dispensa las aplica, el administrador las edita).
+- **Celular y tablet:** barra inferior con los accesos principales según el rol (Inicio, Dispensar, Caja, Socios) y **Más**, una hoja con el resto de las pantallas y la cuenta (tema, letra, bloquear, ayuda y salir). La barra de cobro queda sobre la barra inferior. En escritorio y en el modo kiosco no aparece.
+- **Apariencia (Administración → Datos y sistema):** tema **Claro, Oscuro o Sistema** (sigue al equipo) y **tamaño de letra** Pequeña, Mediana o Grande. Se guardan en cada equipo; el sitio público no cambia. El botón de tema de la barra superior sigue alternando como siempre. Se corrigió además el texto de la barra de cobro en tema oscuro.
+- Pruebas nuevas: `promos1.py` (18 controles), `mvtab1.py` (12) y `apar1.py` (16). `rh1.py` ya tenía 2 controles que dependen de la fecha y no se tocaron.
 
 ## Novedades v3.6 (2026-11-13) · Instalar el sistema (sólo para el equipo)
 - Botón **«Instalar el sistema»** en el ingreso del equipo (`#/acceso`), en el menú lateral del panel, en «Necesito ayuda» y en el buscador (Ctrl + K). En Chrome, Edge y Android abre el diálogo de instalación del navegador; en iPhone/iPad (Safari), Safari en Mac y Firefox muestra los pasos.

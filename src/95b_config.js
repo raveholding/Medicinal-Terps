@@ -9,7 +9,7 @@ const CFG_SECS=[
  {k:'socios',t:'Socios y Club',d:'Cuota de socio y tarjeta de sellos',ic:'star',m:/cuota|club|sellos/i},
  {k:'cobros',t:'Cobros y comprobantes',d:'Factura C y rubros financieros',ic:'cash',m:/factura|rubro|cobro/i},
  {k:'acceso',t:'Usuarios y seguridad',d:'Usuarios, permisos, contraseñas, PIN y sesión',ic:'lock',m:/usuario|seguridad|sesi|permiso/i},
- {k:'datos',t:'Datos y sistema',d:'Respaldo, auditoría y zona de riesgo',ic:'gear',m:/respaldo|auditor|riesgo|datos/i}];
+ {k:'datos',t:'Datos y sistema',d:'Apariencia, respaldo, auditoría y zona de riesgo',ic:'gear',m:/apariencia|respaldo|auditor|riesgo|datos/i}];
 const CFG_LINKS=[['menupub','Menú público','Bloques, textos, legales y publicación'],['sellos','Club y fidelización','Niveles, avisos y tarjeta en el celular'],['personal','Recursos Humanos','Asistencia, aprobaciones y vacaciones','ajustes'],['integraciones','Integraciones','Google Drive y nube'],['datos','Importar / Exportar','Planillas CSV'],['fichaje','Fichaje y kiosco','PIN del personal y portal']];
 const CFGU={sec:'org',q:'',open:{},dirty:{}};
 try{const v=sessionStorage.getItem('terps_cfgsec');if(v)CFGU.sec=v}catch(e){}
