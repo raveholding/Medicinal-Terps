@@ -1,10 +1,20 @@
-# Medicinal Terps · Sistema VB (v3.7)
+# Medicinal Terps · Sistema VB (v3.8)
 
 Sistema de gestión de **Terpenos Medicinales – Asociación Civil** (Organización Cannábica Medicinal de Salta): sitio público + panel interno en **un solo `index.html`** (HTML5/PWA), con nube opcional en **Supabase (región São Paulo)**.
 
 - Sitio: https://raveholding.github.io/Medicinal-Terps/
 - Panel: botón «Acceso del equipo» (`#/acceso`) o **doble clic (doble toque en el celular) sobre el logo** del sitio.
 - Vocabulario de ONG en toda la interfaz: *socios/pacientes, entrega, donación voluntaria, donación sugerida*.
+
+## Novedades v3.8 (2026-12-13) · Versión ONG de Vincular Business
+Lo confirmado en la demo de ONG de Vincular Business y en Cannabismática, con la marca de Medicinal Terps. No cambia ningún dato ni la base de datos y no se quitó nada (todo está en `src/97_vb.js`).
+- **Historial de dispensas** (Mostrador): cada entrega como una auditoría (fecha y hora, N.º, paciente y legajo, qué se entregó con lote y ciclo, donación, medio, quién dispensó, comprobante y estado), con filtros por fechas, quién dispensó, estado y búsqueda, totales, **CSV** y el **expediente** completo de cada entrega.
+- **Solicitudes web al instante**: el sistema revisa el sitio cada 20 s aunque esté minimizado o en otra pestaña, y apenas vuelve a la pestaña. Cuando llega una historia clínica o un pedido de turno avisa como el aviso de transferencias de VB: en pantalla, con sonido, en voz alta y con una notificación del navegador (se eligen en Solicitudes web → Avisos de solicitudes, por equipo). Hace falta que alguien del equipo tenga el sistema abierto, aunque sea minimizado.
+- **Módulos** (Sistema → Módulos, sólo administración): interruptores para prender o apagar cada módulo; lo apagado sale del menú y de la barra del celular, y no se borra ningún dato. Dispensar, Historial, Caja, Cajas cerradas, Socios, Administración y Módulos no se apagan.
+- **Inicio**: fila «¿Qué querés hacer?» (según los permisos) y fila «Hoy» (dispensado hoy, donaciones frente a ayer, equipo presente y solicitudes para atender). Todo lo de siempre sigue debajo.
+- **Menú con los íconos de VB**, **tarjeta del usuario** abajo del menú (bloquear y salir) y acceso al **sitio público** (↗) arriba.
+- **Celular**: barra de abajo **Dispensa · REPROCANN · Pacientes · Historia clínica · Más**, según los permisos de cada usuario.
+- Prueba nueva: `vb1.py` (26 controles). `mvtab1.py` se actualizó a la barra nueva.
 
 ## Novedades v3.7 (2026-12-05) · Promociones, celular y apariencia
 Mejoras de Cannabismática y de las demos de ONG de Sistema VB, adaptadas a esta organización. No cambia ningún dato ni la base de datos.

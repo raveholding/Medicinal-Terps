@@ -7,7 +7,7 @@ with sync_playwright() as p:
     boot_admin(pg)
     vis=lambda s:pg.evaluate("(s)=>{const e=document.querySelector(s);return !!e&&getComputedStyle(e).display!=='none'}",s)
     t.chk(vis('#mvTab'),'barra inferior visible en 390 px')
-    t.chk(pg.locator('#mvTab button').count()==5,'cuatro accesos + Más para el administrador')
+    t.chk(pg.locator('#mvTab button').count()==5,'cuatro accesos (Dispensa, REPROCANN, Pacientes, Historia clínica) + Más para el administrador')
     t.chk(pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")<=2,'sin desborde horizontal')
     pg.click('#mvTab [data-mv=vender]');pg.wait_for_timeout(300)
     t.chk(pg.evaluate("location.hash").endswith('/vender'),'Dispensar desde la barra')
@@ -22,7 +22,7 @@ with sync_playwright() as p:
     t.chk(pg.query_selector('#modal .mb') is None or pg.evaluate("document.getElementById('modal').hidden"),'la hoja se cierra al elegir')
     pg.click('#mvTab [data-a=mvMore]');pg.wait_for_selector('.mvc');pg.click('[data-a=themeM]');pg.wait_for_timeout(250)
     t.chk(pg.evaluate("document.documentElement.dataset.theme")=='dark','tema oscuro desde Más')
-    pg.click('#mvTab [data-mv=dashboard]');pg.wait_for_timeout(200)
+    pg.click('#mvTab [data-mv=socios]');pg.wait_for_timeout(200)
     # escritorio: la barra no aparece
     pg.set_viewport_size({'width':1280,'height':800});pg.wait_for_timeout(300)
     t.chk(not vis('#mvTab'),'barra inferior oculta en escritorio')
