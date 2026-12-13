@@ -6,7 +6,7 @@ with sync_playwright() as p:
     pg.goto(HTML);pg.wait_for_timeout(500)
     texts={}
     # público (es y en)
-    if pg.query_selector('[data-a=ageYes]'):pg.click('[data-a=ageYes]');pg.wait_for_timeout(300)
+    if pg.query_selector('[data-a=ageYes]'):(pg.click('[data-a=ageYes]') if pg.query_selector('[data-a=ageYes]') else None);pg.wait_for_timeout(300)
     texts['publico']=pg.inner_text('body')
     boot_admin(pg)
     views=pg.evaluate("Array.from(document.querySelectorAll('.side [data-a=nav],.side a')).map(a=>a.getAttribute('href')||a.dataset.id||'')")

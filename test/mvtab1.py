@@ -3,7 +3,7 @@ t=T('mvtab1: barra inferior y hoja Más en celular')
 with sync_playwright() as p:
     b,c,pg=launch(p,390,844)
     pg.goto(HTML);pg.wait_for_timeout(600)
-    if pg.query_selector('[data-a=ageYes]'):pg.click('[data-a=ageYes]');pg.wait_for_timeout(300)
+    if pg.query_selector('[data-a=ageYes]'):(pg.click('[data-a=ageYes]') if pg.query_selector('[data-a=ageYes]') else None);pg.wait_for_timeout(300)
     boot_admin(pg)
     vis=lambda s:pg.evaluate("(s)=>{const e=document.querySelector(s);return !!e&&getComputedStyle(e).display!=='none'}",s)
     t.chk(vis('#mvTab'),'barra inferior visible en 390 px')

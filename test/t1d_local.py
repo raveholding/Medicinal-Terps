@@ -7,8 +7,8 @@ with sync_playwright() as p:
     b,c,pg=launch(p)
     pg.goto(HTML);pg.wait_for_timeout(600)
     # puerta de edad
-    t.chk(pg.query_selector('[data-a=ageYes]') is not None,'puerta de edad al entrar')
-    pg.click('[data-a=ageYes]');pg.wait_for_timeout(400)
+    t.chk(pg.query_selector('[data-a=ageYes]') is None and pg.query_selector('#sec_hc') is not None,'sin cartel de 18 años: el sitio abre con el formulario')
+    (pg.click('[data-a=ageYes]') if pg.query_selector('[data-a=ageYes]') else None);pg.wait_for_timeout(400)
     body=pg.inner_text('body')
     t.chk('Donación sugerida' in body or 'donación' in body.lower(),'catálogo público usa "Donación sugerida"')
     for bad in ['comprar','Comprar','precio','Precio','Agregar al carrito','carrito','Carrito']:
@@ -71,7 +71,7 @@ with sync_playwright() as p:
             ov=pg.evaluate("document.documentElement.scrollWidth>window.innerWidth+1")
             if ov:t.chk(False,f'desborde horizontal {w}px en {v}')
         pg.evaluate("location.hash='#/'");pg.wait_for_timeout(300)
-        if pg.query_selector('[data-a=ageYes]'):pg.click('[data-a=ageYes]');pg.wait_for_timeout(200)
+        if pg.query_selector('[data-a=ageYes]'):(pg.click('[data-a=ageYes]') if pg.query_selector('[data-a=ageYes]') else None);pg.wait_for_timeout(200)
         if pg.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"):t.chk(False,f'desborde horizontal {w}px en sitio público')
     t.chk(True,'recorrido responsive 320/360/768/1024/1440 sin desbordes')
     errs=[e for e in pg.errs if 'Failed to load resource' not in e]

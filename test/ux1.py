@@ -4,7 +4,7 @@ t=T('ux1 logo, menú, buscador, tema')
 with sync_playwright() as p:
     b,c,pg=launch(p)
     pg.goto(HTML);pg.wait_for_timeout(600)
-    pg.click('[data-a=ageYes]');pg.wait_for_timeout(300)
+    (pg.click('[data-a=ageYes]') if pg.query_selector('[data-a=ageYes]') else None);pg.wait_for_timeout(300)
     pg.dblclick('.pbar .logo');pg.wait_for_timeout(400)
     t.chk(pg.evaluate('location.hash')=='#/acceso','doble clic en el logo abre el acceso')
     pg.goto(HTML+'#/');pg.wait_for_timeout(300)

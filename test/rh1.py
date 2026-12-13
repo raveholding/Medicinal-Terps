@@ -7,7 +7,7 @@ def tab(pg,id):
 def V(pg,js):return pg.evaluate('(()=>{const v=__vb();return %s})()'%js)
 with sync_playwright() as p:
     b,c,pg=launch(p,1366,900)
-    pg.goto(HTML);pg.wait_for_timeout(500);pg.click('[data-a=ageYes]')
+    pg.goto(HTML);pg.wait_for_timeout(500);(pg.click('[data-a=ageYes]') if pg.query_selector('[data-a=ageYes]') else None)
     boot_admin(pg)
     go(pg,'#/panel/personal');pg.wait_for_timeout(300)
     t.chk('Recursos Humanos' in pg.inner_text('h1'),'pantalla RR. HH.')

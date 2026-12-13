@@ -38,7 +38,7 @@ function pubBar(){
 }
 function blockOn(id){const b=((PUB.menu||{}).blocks||[]).find(x=>x.id===id);return !b||b.on!==false}
 /* el catálogo de productos va al frente (salvo que la administración lo desactive en Menú público) */
-function blockOrder(){const m=PUB.menu||{};let l=(m.blocks||[]).filter(b=>b.on!==false).map(b=>b.id);if(!l.length)l=['cat','club','hc','srv','con'];if(!(m.blocks||[]).some(b=>b.id==='club')){const i=l.indexOf('cat');l.splice(i>=0?i+1:0,0,'club')}if(m.catFirst!==false&&l.includes('cat'))l=['cat'].concat(l.filter(x=>x!=='cat'));return l}
+function blockOrder(){const m=PUB.menu||{};let l=(m.blocks||[]).filter(b=>b.on!==false).map(b=>b.id);if(!l.length)l=['cat','club','hc','srv','con'];if(!(m.blocks||[]).some(b=>b.id==='club')){const i=l.indexOf('cat');l.splice(i>=0?i+1:0,0,'club')}if(m.catFirst!==false&&l.includes('cat'))l=['cat'].concat(l.filter(x=>x!=='cat'));if(l.includes('hc'))l=['hc'].concat(l.filter(x=>x!=='hc'));/* el sitio empieza por el formulario */return l}
 function pubNav(){
  const nm={hc:t('hcNav'),srv:t('nvSrv'),cat:t('catalogo'),club:t('clubNav'),con:t('contacto')};
  const l=blockOrder().filter(id=>nm[id]&&(id!=='hc'||true));
@@ -51,7 +51,7 @@ function pubFoot(){
  '<div><h4>'+t('acceso')+'</h4><p><a href="#/acceso">'+t('acceso')+'</a></p></div></div></footer>'+creditCard()
 }
 function creditCard(){
- return '<div class="pcred" id="creditos"><div class="credit" style="text-align:center">'+vbBanner('620px','Hola '+RAVE.name+', te escribo desde el sitio de '+(PUB.org.brand||PUB.org.name)+'.')+'<p style="margin:14px 0 0;font-size:13px">'+t('creditT')+' <b>'+esc(RAVE.name)+'</b> · '+t('creditWa')+' <a href="https://wa.me/'+esc(RAVE.wa)+'?text='+encodeURIComponent(VB_MSG)+'" target="_blank" rel="noopener noreferrer">'+esc(RAVE.tel)+'</a> · <a href="mailto:'+esc(RAVE.mail)+'">'+esc(RAVE.mail)+'</a>'+(RAVE.slogan?'<br><i>“'+esc(RAVE.slogan)+'”</i>':'')+'</p></div></div>'
+ return '<div class="pcred" id="creditos"><p class="vb-devl">Desarrollado por <a href="https://wa.me/'+esc(RAVE.wa)+'?text='+encodeURIComponent('Hola '+RAVE.name+', te escribo desde el sitio de '+(PUB.org.brand||PUB.org.name)+'.')+'" target="_blank" rel="noopener noreferrer"><b>VINCULAR</b> <b class="vb-or">BUSINESS</b></a></p></div>'
 }
 function cartBar(){const c=cartTotal();if(!c.count)return'';return '<div class="cartbar"><span><b>'+c.count+'</b> · '+money(c.total)+'</span><button class="btn y sm" data-a="openCart">'+ic('cart')+t('carrito')+'</button></div>'}
 function fabBtn(){return '<button class="fab" data-a="share" aria-label="'+t('compartir')+'">'+ic('share')+'</button>'}
@@ -146,7 +146,7 @@ A.mapShow=()=>{const o=PUB.org,b=$('#mapbox');if(!b)return;const q=encodeURIComp
  b.innerHTML='<iframe title="'+esc(t('donde'))+'" src="https://www.google.com/maps?q='+q+'&output=embed" width="100%" height="200" style="border:0;display:block;border-radius:14px" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>'};
 function viewHome(){
  const o=PUB.org;const B={hc:blockHc,srv:blockSrv,cat:blockCat,club:blockClub,con:blockCon};
- const hero='<section class="hero"><div class="in"><div><span class="badge dk">'+esc(o.city)+'</span><h1 style="margin-top:14px">'+(LANG==='es'?'Cannabis medicinal con <em>acompañamiento</em> profesional':'Medical cannabis with professional <em>support</em>')+'</h1><p style="margin:16px 0 22px;font-size:17px;max-width:520px">'+esc(mt('hacemos'))+'</p><div class="row">'+(blockOn('cat')?'<button class="btn lg y" data-a="goSec" data-id="cat">'+ic('grid')+t('catalogo')+'</button>':'')+(blockOn('hc')?'<button class="btn lg'+(blockOn('cat')?' g':'')+'" data-a="goSec" data-id="hc">'+esc(t('hcNav'))+'</button>':'')+'</div></div><div style="display:grid;place-items:center"><img class="lg-img" alt="'+esc(o.name)+'" src="'+ASSETS.logo+'"></div></div></section>';
+ const hero='<section class="hero"><div class="in"><div><span class="badge dk">'+esc(o.city)+'</span><h1 style="margin-top:14px">'+(LANG==='es'?'Cannabis medicinal con <em>acompañamiento</em> profesional':'Medical cannabis with professional <em>support</em>')+'</h1><p style="margin:16px 0 22px;font-size:17px;max-width:520px">'+esc(mt('hacemos'))+'</p><div class="row">'+(blockOn('hc')?'<button class="btn lg" data-a="goSec" data-id="hc">'+esc(t('hcNav'))+'</button>':'')+(blockOn('cat')?'<button class="btn lg g" data-a="goSec" data-id="cat">'+ic('grid')+t('catalogo')+'</button>':'')+'</div></div><div style="display:grid;place-items:center"><img class="lg-img" alt="'+esc(o.name)+'" src="'+ASSETS.logo+'"></div></div></section>';
  return pubBar()+pubNav()+hero+blockOrder().map(id=>B[id]?B[id]():'').join('')+blockLegal()+blockInfo()+pubFoot()+cartBar()+fabBtn()
 }
 function viewProduct(){
@@ -159,7 +159,7 @@ function viewProduct(){
  '<p class="sub" style="margin-top:20px">'+t('legal')+'</p></div></div></section>'+pubFoot()+cartBar()+fabBtn()
 }
 function renderPublic(){
- if(PUB.org.ageGate&&!ageOk()){root.className='';root.innerHTML='<div class="auth"><div class="c" style="text-align:center"><img alt="" data-logoacc="1" src="'+ASSETS.logo+'" style="width:120px;border-radius:26px;margin:0 auto 14px;display:block"><h1>'+t('edad')+'</h1><p class="sub" style="margin:12px 0 20px">'+t('edadsub')+'</p><div class="row" style="justify-content:center"><button class="btn lg y" data-a="ageYes">'+t('mayor')+'</button><button class="btn lg g" data-a="ageNo">'+t('menor')+'</button></div><p class="sub" style="margin-top:16px"><small>'+t('dev')+' '+esc(RAVE.name)+'</small></p></div></div>';return}
+ if(false&&PUB.org.ageGate&&!ageOk()){ /* cartel de mayoría de edad quitado (2026-12-13) */root.className='';root.innerHTML='<div class="auth"><div class="c" style="text-align:center"><img alt="" data-logoacc="1" src="'+ASSETS.logo+'" style="width:120px;border-radius:26px;margin:0 auto 14px;display:block"><h1>'+t('edad')+'</h1><p class="sub" style="margin:12px 0 20px">'+t('edadsub')+'</p><div class="row" style="justify-content:center"><button class="btn lg y" data-a="ageYes">'+t('mayor')+'</button><button class="btn lg g" data-a="ageNo">'+t('menor')+'</button></div><p class="sub" style="margin-top:16px"><small>'+t('dev')+' '+esc(RAVE.name)+'</small></p></div></div>';return}
  root.className='pub';
  document.documentElement.lang=LANG;
  root.innerHTML=ROUTE.n==='p'?viewProduct():viewHome();

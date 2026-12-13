@@ -13,7 +13,7 @@ with sync_playwright() as p:
     errs=[];pg.on('console',lambda x:errs.append(x.text) if x.type=='error' else None);pg.on('pageerror',lambda e:errs.append(str(e)))
     man=lambda:pg.evaluate("!!document.querySelector('link[rel=manifest]')")
     pg.goto(U);pg.wait_for_timeout(800)
-    if pg.query_selector('[data-a=ageYes]'):pg.click('[data-a=ageYes]');pg.wait_for_timeout(300)
+    if pg.query_selector('[data-a=ageYes]'):(pg.click('[data-a=ageYes]') if pg.query_selector('[data-a=ageYes]') else None);pg.wait_for_timeout(300)
     t.chk(not man(),'sitio público: sin manifiesto')
     t.chk(pg.query_selector('.instb') is None,'sitio público: sin botón de instalar')
     for h_ in ['#/cliente','#/mitarjeta']:
@@ -49,8 +49,8 @@ with sync_playwright() as p:
     b.close()
     # panel con datos locales: botón en menú, ayuda y Ctrl+K
     b,c,pg=launch(p,1366,900)
-    pg.goto(HTML);pg.wait_for_timeout(500);pg.click('[data-a=ageYes]');boot_admin(pg)
-    t.chk(pg.query_selector('.credit .instb') is not None,'panel: botón en el menú lateral')
+    pg.goto(HTML);pg.wait_for_timeout(500);(pg.click('[data-a=ageYes]') if pg.query_selector('[data-a=ageYes]') else None);boot_admin(pg)
+    t.chk(pg.query_selector('.side .bp-foot .instb') is not None,'panel: botón en el pie del menú lateral')
     pg.click('[data-a=help]');pg.wait_for_timeout(150);t.chk(pg.query_selector('#modal .instb') is not None,'panel: botón en «Necesito ayuda»');pg.keyboard.press('Escape')
     pg.keyboard.press('Control+k');pg.fill('#palq','instalar');pg.wait_for_timeout(150);t.chk('Instalar el sistema' in pg.inner_text('#palr'),'Ctrl + K: «Instalar el sistema»')
     pg.keyboard.press('Enter');pg.wait_for_timeout(200);t.chk('https' in pg.inner_text('#modal'),'desde un archivo local avisa que hace falta el sitio publicado')

@@ -3,7 +3,7 @@ t=T('apar1: Apariencia (tema y tamaño de letra)')
 with sync_playwright() as p:
     b,c,pg=launch(p,1280,900)
     pg.goto(HTML);pg.wait_for_timeout(600)
-    if pg.query_selector('[data-a=ageYes]'):pg.click('[data-a=ageYes]');pg.wait_for_timeout(300)
+    if pg.query_selector('[data-a=ageYes]'):(pg.click('[data-a=ageYes]') if pg.query_selector('[data-a=ageYes]') else None);pg.wait_for_timeout(300)
     boot_admin(pg)
     th=lambda:pg.evaluate("document.documentElement.dataset.theme")
     fz=lambda:pg.evaluate("document.documentElement.dataset.fz")

@@ -128,15 +128,21 @@ A.vbNoti=()=>{if(!('Notification' in window))return toast('Este navegador no mue
 A.vbPrueba=()=>vbAvisar([{tipo:'hc',payload:{}}],true);
 
 /* ---------- menú lateral, barra de arriba y barra de abajo con la esencia de VB ---------- */
-const VB_EMO={dashboard:'📊',vender:'🌿',dispensas:'🧾',caja:'💵',cerradas:'🗄️',inventario:'📦',trazabilidad:'🔎',socios:'👥',solic:'📥',sellos:'⭐',tramites:'🛡️',cultivo:'🌱',personal:'👔',fichaje:'🕐',gastos:'💸',reportes:'📈',datos:'🔄',menupub:'🌐',integraciones:'🔗',modulos:'🎛️',admin:'⚙️'};
+const VB_EMO={dashboard:'📊',vender:'🌿',dispensas:'🧾',caja:'💵',cerradas:'🗄️',inventario:'📦',trazabilidad:'🔎',socios:'👥',solic:'📥',sellos:'⭐',tramites:'🛡️',cultivo:'🌱',personal:'👔',fichaje:'🕐',gastos:'💸',reportes:'📈',datos:'🔄',menupub:'🌐',integraciones:'☁️',modulos:'🧩',admin:'⚙️'};
 MV_PREF.splice(0,MV_PREF.length,'vender','tramites','socios','solic','dashboard','caja');
-const VB_MVL={vender:'Dispensa',tramites:'REPROCANN',socios:'Pacientes',solic:'Historia clínica',dashboard:'Inicio',caja:'Caja'};
+const VB_MVL={vender:'Dispensa',tramites:'REPROCANN',socios:'Pacientes',solic:'Historia',dashboard:'Inicio',caja:'Caja'};
 function vbIni(n){return String(n||'?').trim().split(/\s+/).slice(0,2).map(x=>x.charAt(0).toUpperCase()).join('')}
 function vbDecorar(){
  document.querySelectorAll('.nav button[data-id],.mvi[data-id],#mvTab button[data-mv]').forEach(b=>{const k=b.dataset.id||b.dataset.mv,e=VB_EMO[k];if(!e||b.querySelector('.vb-e'))return;const s=b.querySelector('svg');const sp=document.createElement('span');sp.className='vb-e';sp.setAttribute('aria-hidden','true');sp.textContent=e;if(s)s.replaceWith(sp);else b.prepend(sp)});
  document.querySelectorAll('#mvTab button[data-mv]').forEach(b=>{const l=VB_MVL[b.dataset.mv],sp=b.querySelector('span:not(.vb-e)');if(l&&sp&&sp.textContent!==l)sp.textContent=l});
  const side=$('.side'),cr=side&&side.querySelector('.credit');
- if(side&&cr&&SES&&!$('#vbUser')){const u=document.createElement('div');u.id='vbUser';u.innerHTML='<span class="vb-ava">'+esc(vbIni(SES.name))+'</span><span class="vb-un"><b>'+esc(SES.name)+'</b><small>'+esc(ROLES[SES.role]||'')+'</small></span><button type="button" class="vb-ub" data-a="lock" title="Bloquear" aria-label="Bloquear">🔒</button><button type="button" class="vb-ub" data-a="logout" title="Salir o cambiar de usuario" aria-label="Salir o cambiar de usuario">⇄</button>';side.insertBefore(u,cr)}
+const VB_PORTAL='https://raveholding.github.io/PortalSVB/';
+ if(side&&cr&&SES&&!$('#vbFoot')){const u=document.createElement('div');u.id='vbFoot';u.className='bp-foot';
+  const cj=S&&S.cash&&S.cash.open?' · Caja abierta':'';
+  u.innerHTML='<div class="bp-user"><span class="bp-av" aria-hidden="true">'+esc(String(SES.name||'?').trim().charAt(0).toUpperCase())+'</span><span class="bp-nm"><b>'+esc(SES.name)+'</b><span>'+esc(ROLES[SES.role]||'')+cj+'</span></span><button type="button" class="bp-out" data-a="lock" aria-label="Bloquear" title="Bloquear">🔒</button><button type="button" class="bp-out" data-a="logout" aria-label="Cerrar sesión" title="Cerrar sesión">🚪</button></div>'+
+  '<div class="bp-dev"><button type="button" class="bp-dl" data-a="help" title="Necesito ayuda · v'+esc(String(typeof VERSION!=='undefined'?VERSION:''))+'">Desarrollado por <b>Vincular Business</b></button><span class="bp-ls"><a class="wa" href="https://wa.me/'+esc(RAVE.wa)+'?text='+encodeURIComponent('Hola '+RAVE.name+', te escribo desde el sistema de '+(S.org.brand||'Medicinal Terps')+'.')+'" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp" title="WhatsApp">'+VB_WA_SVG+'</a><a href="'+VB_PORTAL+'" target="_blank" rel="noopener noreferrer">Mi portal</a></span></div>';
+  const ib=cr.querySelector('.instb');if(ib){ib.className='bp-inst instb';u.prepend(ib)}
+  side.insertBefore(u,cr)}
  const top=$('.main .top'),hb=top&&top.querySelector('[data-a=help]');
  if(top&&hb&&!$('#vbPub')){const a=document.createElement('a');a.id='vbPub';a.className='ib';a.href='./#/';a.target='_blank';a.rel='noopener';a.title='Ver el sitio público';a.setAttribute('aria-label','Ver el sitio público');a.textContent='↗';top.insertBefore(a,hb)}}
 let vbRaf=0;new MutationObserver(()=>{if(vbRaf)return;vbRaf=requestAnimationFrame(()=>{vbRaf=0;try{vbDecorar()}catch(e){}})}).observe(document.documentElement,{childList:true,subtree:true});
@@ -157,7 +163,7 @@ let vbRaf=0;new MutationObserver(()=>{if(vbRaf)return;vbRaf=requestAnimationFram
  '.vb-sw{position:relative;width:46px;height:26px;flex:none}.vb-sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}.vb-sw i{position:absolute;inset:0;border-radius:99px;background:#c9c9d0;transition:.2s}.vb-sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}.vb-sw input:checked+i{background:#111113}.vb-sw input:checked+i::after{transform:translateX(20px);background:var(--y)}.vb-sw input:focus-visible+i{outline:3px solid #E6007E;outline-offset:2px}'+
  '.vb-fl{display:flex;flex-direction:column;gap:4px}.vb-chk{display:flex;align-items:center;gap:6px;font-weight:600}'+
  '#vbAvisos{position:fixed;bottom:18px;left:18px;z-index:120;display:grid;gap:10px;width:min(420px,calc(100vw - 28px))}.vb-av{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:#111113;color:#fff;box-shadow:0 12px 32px rgba(0,0,0,.28);border-left:6px solid var(--y)}.vb-av small{display:block;color:#b9b9c3}.vb-av .ib{color:#fff;background:none;border:0}'+
- '@media(max-width:1023px){#vbAvisos{bottom:86px;left:10px}#mvTab button span:not(.vb-e){white-space:normal;font-size:11px;line-height:1.1;text-align:center;overflow:visible;text-overflow:clip}}'+
+ '@media(max-width:1023px){#vbAvisos{bottom:86px;left:10px}#mvTab button span:not(.vb-e){white-space:nowrap;font-size:10.5px;letter-spacing:-.2px;line-height:1.1;text-align:center;overflow:visible;text-overflow:clip}}'+
  '@media(max-width:700px){.vb-tiles{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(150px,46%);overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}.vb-tile{scroll-snap-align:start}}'+
  '[data-theme=dark] .vb-tile:not(.pri),[data-theme=dark] .vb-k{background:#17171b;border-color:#2a2a31}[data-theme=dark] .vb-tile:not(.pri) small,[data-theme=dark] .vb-k small,[data-theme=dark] .vb-mt small{color:#a0a0ab}[data-theme=dark] .vb-tile:hover{border-color:var(--y)}';
  document.head.appendChild(st)})();

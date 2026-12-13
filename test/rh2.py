@@ -2,7 +2,7 @@ from h import *
 t=T('rh2 RR. HH. responsive y permisos')
 with sync_playwright() as p:
     b,c,pg=launch(p,320,700)
-    pg.goto(HTML);pg.wait_for_timeout(500);pg.click('[data-a=ageYes]');boot_admin(pg)
+    pg.goto(HTML);pg.wait_for_timeout(500);(pg.click('[data-a=ageYes]') if pg.query_selector('[data-a=ageYes]') else None);boot_admin(pg)
     for w in (320,360,768,1024,1440):
         pg.set_viewport_size({'width':w,'height':800})
         for tb in ['inicio','legajos','turnos','asistencia','solicitudes','vacaciones','nomina','documentos','reclutamiento','avisos','ajustes']:

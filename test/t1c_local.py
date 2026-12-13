@@ -22,7 +22,7 @@ with sync_playwright() as p:
     b,c,pg=launch(p)
     pg.add_init_script(DRIVE_MOCK)
     pg.goto(HTML);pg.wait_for_timeout(600)
-    if pg.query_selector('[data-a=ageYes]'):pg.click('[data-a=ageYes]');pg.wait_for_timeout(300)
+    if pg.query_selector('[data-a=ageYes]'):(pg.click('[data-a=ageYes]') if pg.query_selector('[data-a=ageYes]') else None);pg.wait_for_timeout(300)
     boot_admin(pg)
     # ---------- importar socios
     csv=("Nombre;Apellido;DNI;WhatsApp;Nacimiento;Email\n"

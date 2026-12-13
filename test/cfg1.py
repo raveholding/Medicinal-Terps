@@ -3,7 +3,7 @@ SP='/tmp/claude-0/-home-claude/8b0ba7b9-3b98-5fe5-8ec2-3527bcd23db4/scratchpad/'
 t=T('cfg1 configuración dinámica')
 with sync_playwright() as p:
     b,c,pg=launch(p,1366,900)
-    pg.goto(HTML);pg.wait_for_timeout(500);pg.click('[data-a=ageYes]');boot_admin(pg);pg.evaluate('window.__cfgAll=false')
+    pg.goto(HTML);pg.wait_for_timeout(500);(pg.click('[data-a=ageYes]') if pg.query_selector('[data-a=ageYes]') else None);boot_admin(pg);pg.evaluate('window.__cfgAll=false')
     go(pg,'#/panel/admin');pg.wait_for_timeout(400)
     t.chk(pg.query_selector('.cfg-wrap') is not None,'configuración por secciones')
     t.chk(len(pg.query_selector_all('.cfg-sec'))==5,'5 secciones')

@@ -3,7 +3,7 @@ t=T('promos1: promociones y descuentos al dispensar')
 with sync_playwright() as p:
     b,c,pg=launch(p)
     pg.goto(HTML);pg.wait_for_timeout(600)
-    if pg.query_selector('[data-a=ageYes]'):pg.click('[data-a=ageYes]');pg.wait_for_timeout(300)
+    if pg.query_selector('[data-a=ageYes]'):(pg.click('[data-a=ageYes]') if pg.query_selector('[data-a=ageYes]') else None);pg.wait_for_timeout(300)
     boot_admin(pg)
     open_caja(pg,1000)
     go(pg,'#/panel/vender')
