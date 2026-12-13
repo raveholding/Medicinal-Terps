@@ -14,6 +14,7 @@ Lo confirmado en la demo de ONG de Vincular Business y en Cannabismática, con l
 - **Inicio**: fila «¿Qué querés hacer?» (según los permisos) y fila «Hoy» (dispensado hoy, donaciones frente a ayer, equipo presente y solicitudes para atender). Todo lo de siempre sigue debajo.
 - **Menú con los íconos de VB**, **tarjeta del usuario** abajo del menú (bloquear y salir) y acceso al **sitio público** (↗) arriba.
 - **Celular**: barra de abajo **Dispensa · REPROCANN · Pacientes · Historia clínica · Más**, según los permisos de cada usuario.
+- **Diseño de Vincular Business para ONG** (v3.8.1, `src/98_vbdiseno.js`): menú lateral claro con íconos de VB y la tarjeta del usuario (ayuda, bloquear y salir); barra de arriba con el nombre de la organización, buscador, avisos, sitio público y tema. En el celular la barra de arriba es compacta (menú, organización, buscar, avisos y tema; bloquear, ayuda y salir están en «Más»), la barra de abajo es flotante y letras, tarjetas y botones son más chicos para que todo entre. En el Inicio se ven los 2 primeros avisos y el resto con «Ver más». El tema oscuro y el sitio público no cambian.
 - Prueba nueva: `vb1.py` (26 controles). `mvtab1.py` se actualizó a la barra nueva.
 
 ## Novedades v3.7 (2026-12-05) · Promociones, celular y apariencia

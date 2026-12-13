@@ -113,7 +113,7 @@ with sync_playwright() as p:
     t.chk(cs['esperado']==14000 and cs['dif']==0 and cs['aCuenta']==19500 and cs['pagosCC']==5000 and cs['pagosCCAnulados']==5000 and cs['byPay']['efectivo']==13000,'cierre: esperado 14.000, a cuenta 19.500, pagos 5.000 y anulación 5.000: '+json.dumps({k:cs.get(k) for k in ('esperado','aCuenta','pagosCC','pagosCCAnulados','recibido')}))
     t.chk('cc' not in cs['byPay'],'la cuenta corriente no figura como medio de dinero en el cierre')
     # dashboard: alerta de deuda
-    go(pg,'#/panel/dashboard');pg.wait_for_timeout(200);t.chk('deuda en cuenta corriente' in pg.inner_text('#view'),'el inicio avisa la deuda de cuentas corrientes')
+    go(pg,'#/panel/dashboard');pg.wait_for_timeout(200);pg.evaluate("document.querySelectorAll('.vb-al details').forEach(d=>d.open=true)");t.chk('deuda en cuenta corriente' in pg.inner_text('#view'),'el inicio avisa la deuda de cuentas corrientes')
     go(pg,'#/panel/socios');pg.click('[data-a=soF][data-id=deuda]');pg.wait_for_timeout(200)
     t.chk('Cuenta' in pg.inner_text('#view') and 'Limite' not in pg.inner_text('#view').split('Persona')[-1],'filtro «Con deuda en cuenta corriente»')
     # ---------- 3. origen de cultivo
