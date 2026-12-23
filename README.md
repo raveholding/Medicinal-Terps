@@ -1,12 +1,20 @@
-# Medicinal Terps · Sistema VB (v3.8)
+# Medicinal Terps · Sistema VB ONG
 
-Sistema de gestión de **Terpenos Medicinales – Asociación Civil** (Organización Cannábica Medicinal de Salta): sitio público + panel interno en **un solo `index.html`** (HTML5/PWA), con nube opcional en **Supabase (región São Paulo)**.
+Sistema de gestión de **Terpenos Medicinales – Asociación Civil** (Organización Cannábica Medicinal de Salta).
 
-- Sitio: https://raveholding.github.io/Medicinal-Terps/
-- Panel: botón «Acceso del equipo» (`#/acceso`) o **doble clic (doble toque en el celular) sobre el logo** del sitio.
-- Vocabulario de ONG en toda la interfaz: *socios/pacientes, entrega, donación voluntaria, donación sugerida*.
+- Sitio público (diseño propio de Medicinal Terps): https://raveholding.github.io/Medicinal-Terps/
+- Sistema del equipo (sistema ONG de Vincular Business, el mismo de Cannabismática): https://raveholding.github.io/Medicinal-Terps/equipo/ — se entra con «Acceso del equipo» o con **doble clic (doble toque en el celular) sobre el logo** del sitio.
 
-## Sistema ONG de Vincular Business en `nuevo/` · actualización 2026-12-23
+## Cambio al sistema ONG · 2026-12-23
+- **Raíz (`index.html`)**: el sitio público de siempre (se arma con `python3 assemble.py` desde `src/`). `src/98z_frente.js` lo convierte en el frente del sistema ONG: el acceso del equipo y cualquier dirección del panel viejo (`#/acceso`, `#/panel/…`) llevan a `equipo/#/acceso`; la historia clínica y el pedido de turno se envían a la nube del sistema ONG (`ong.pub_solicitud`, esquema `ong`) y el equipo los incorpora desde «Solicitudes». El correo pasó a ser obligatorio en la historia clínica (lo pide el sistema ONG). Las tarjetas del Club emitidas por el sistema viejo se siguen consultando (sólo lectura); las nuevas las emite el equipo desde el sistema ONG.
+- **`equipo/`**: el sistema ONG con la marca de Medicinal Terps. Se arma desde el repo de Cannabismática con `python3 tools/build_cliente.py clientes/medicinal-terps.json` (no se edita a mano; `frente_js` del json agrega `js/frente.js`, que manda el menú público del sistema al sitio de la raíz). Nube: esquema `ong`; datos del navegador con prefijo `mtong:` (no cambian con la mudanza porque es el mismo sitio). Service worker propio (`mtong-v13`).
+- **`nuevo/`**: sólo redirige a `equipo/` y da de baja su service worker viejo.
+- **`viejo/`**: el sistema anterior archivado tal cual (con `noindex`, sin enlaces) por si hay que volver atrás. Usa el esquema `public`, que **no se tocó**. No usarlo para trabajar.
+- **`sw.js` de la raíz**: borra las copias guardadas del panel viejo (`terps-equipo-…`) y se da de baja.
+- **Migración de datos** (`supabase/ong/20-migracion-desde-sistema-viejo.sql`, aplicada el 2026-12-23, idempotente, sólo lee `public`): organización y usuario administrador (mismo correo y clave), 19 pacientes con DNI, legajo, historia clínica, REPROCANN y carpeta de Drive, 5 documentos del legajo (enlaces de Drive, no se movió ningún archivo), 36 sellos del Club, 1 turno y 1 historia clínica web pendiente (queda en «Solicitudes»). No se migraron (quedan en `public` y en el respaldo): datos de ejemplo, productos y stock de ejemplo (lotes EJ-…), 5 entregas de prueba sin paciente, cajas (vivían sólo en cada equipo), menú publicado y tarjetas del Club.
+- **Respaldo previo**: `ong.respaldo_migracion` (un jsonb por tabla de `public` y de `ong`, con la cantidad de filas).
+
+## Sistema ONG de Vincular Business en `nuevo/` (hoy `equipo/`) · actualización 2026-12-23
 `nuevo/` es el mismo sistema de Cannabismática y de la demo de ONG (un solo sistema VB para ONG de cannabis medicinal) con la marca, el logo y los colores de Medicinal Terps. Se arma desde el repo de Cannabismática con `python3 tools/build_cliente.py clientes/medicinal-terps.json` (no se edita a mano). Nube propia: esquema `ong` de esta misma base Supabase (separado del sistema viejo, que no se tocó).
 - Traído de Cannabismática (main b12ae1a): **venta de otros rubros** (p. ej. parafernalia) en la Dispensa, sin paciente, con stock, en la misma caja y con totales por rubro en el cierre; quien dispensa también cobra la venta; **opción A de cajas** (lo cobrado en un equipo sin caja abierta entra a la caja principal o a la más antigua); venta sin conexión.
 - Nube: se aplicó `ong_10_venta_rubros` (equivalente a `10-venta-rubros.sql` de Cannabismática, adaptado al esquema `ong`; aditivo e idempotente, no cambia datos).
