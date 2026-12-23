@@ -6,6 +6,12 @@ Sistema de gestión de **Terpenos Medicinales – Asociación Civil** (Organizac
 - Panel: botón «Acceso del equipo» (`#/acceso`) o **doble clic (doble toque en el celular) sobre el logo** del sitio.
 - Vocabulario de ONG en toda la interfaz: *socios/pacientes, entrega, donación voluntaria, donación sugerida*.
 
+## Sistema ONG de Vincular Business en `nuevo/` · actualización 2026-12-23
+`nuevo/` es el mismo sistema de Cannabismática y de la demo de ONG (un solo sistema VB para ONG de cannabis medicinal) con la marca, el logo y los colores de Medicinal Terps. Se arma desde el repo de Cannabismática con `python3 tools/build_cliente.py clientes/medicinal-terps.json` (no se edita a mano). Nube propia: esquema `ong` de esta misma base Supabase (separado del sistema viejo, que no se tocó).
+- Traído de Cannabismática (main b12ae1a): **venta de otros rubros** (p. ej. parafernalia) en la Dispensa, sin paciente, con stock, en la misma caja y con totales por rubro en el cierre; quien dispensa también cobra la venta; **opción A de cajas** (lo cobrado en un equipo sin caja abierta entra a la caja principal o a la más antigua); venta sin conexión.
+- Nube: se aplicó `ong_10_venta_rubros` (equivalente a `10-venta-rubros.sql` de Cannabismática, adaptado al esquema `ong`; aditivo e idempotente, no cambia datos).
+- El sitio público de la raíz (menú público con el diseño propio de Medicinal Terps) no cambia. La migración de los datos del sistema viejo sigue **pendiente**.
+
 ## Novedades v3.8 (2026-12-13) · Versión ONG de Vincular Business
 Lo confirmado en la demo de ONG de Vincular Business y en Cannabismática, con la marca de Medicinal Terps. No cambia ningún dato ni la base de datos y no se quitó nada (todo está en `src/97_vb.js`).
 - **Historial de dispensas** (Mostrador): cada entrega como una auditoría (fecha y hora, N.º, paciente y legajo, qué se entregó con lote y ciclo, donación, medio, quién dispensó, comprobante y estado), con filtros por fechas, quién dispensó, estado y búsqueda, totales, **CSV** y el **expediente** completo de cada entrega.
