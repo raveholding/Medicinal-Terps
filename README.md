@@ -126,3 +126,8 @@ Playwright + Chromium y un Postgres 16 local con un servidor simulado de Supabas
 - Los textos legales y de consentimiento los debe revisar un asesor legal [VERIFICAR Ley 25.326].
 
 Desarrollado por **VINCULAR BUSINESS** · (387) 4484132 · vincularbusiness@gmail.com · «Tu idea, en buenas manos.»
+
+## Asistente de Vincular Business (25/12/2026)
+- Mismo asistente que Almacén RAVE (núcleo y cambio de precios compartidos): pestañas «Hablar» y «Avisos», voz con Alt + V mantenido o 🎤, y cambio de aportes y precios con confirmación y registro en la auditoría.
+- Respeta los permisos de cada usuario, no muestra historias clínicas, no da indicaciones de dosis y los avisos no nombran pacientes. Las respuestas se arman en el equipo; el micrófono usa el servicio de voz del navegador.
+- Viene de Cannabismática: `python3 tools/build_cliente.py clientes/medicinal-terps.json`. Sólo cambia `equipo/`; la página pública no se tocó.
