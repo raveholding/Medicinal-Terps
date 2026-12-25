@@ -2,7 +2,7 @@
    El sitio público conserva su diseño propio. El equipo trabaja en el sistema ONG (carpeta equipo/):
    · «Acceso del equipo», el doble clic (o doble toque) en el logo y cualquier pantalla del panel viejo llevan a equipo/#/acceso.
    · La historia clínica y el pedido de turno se envían a la nube del sistema ONG (esquema ong): el equipo los ve en «Solicitudes».
-   · El sistema viejo quedó archivado en viejo/ (sólo para volver atrás); este frente nunca abre su panel ni sincroniza sus datos. */
+   · El sistema viejo se quitó el 25/12/2026 (copia en la etiqueta sistema-viejo-archivado-2026-12-25); este frente nunca abre su panel ni sincroniza sus datos. */
 const EQUIPO_URL='equipo/';
 function frenteEsPanel(h){h=String(h||'');return h==='#/acceso'||/^#\/panel(\/|$)/.test(h)}
 function frenteAlEquipo(){location.replace(EQUIPO_URL+'#/acceso')}
