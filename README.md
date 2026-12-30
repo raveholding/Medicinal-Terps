@@ -137,3 +137,7 @@ Desarrollado por **VINCULAR BUSINESS** · (387) 4484132 · vincularbusiness@gmai
 - **Quien puede cerrarla** tiene «🔎 Control de caja»: operaciones sin terminar por persona (productos quitados, cantidades bajadas, dispensas borradas o en pausa descartadas), conteos contra lo esperado y pérdidas del mes.
 - Todo queda en la auditoría («Control: …»); no se modifica ningún dato anterior. El conteo a ciegas se apaga con un botón en la misma pantalla (permiso de Configuración).
 - Se genera desde `AlmacenRAVE/tools/control` (`actualizar.sh`).
+
+## Funciones de Vincular Business 1.0 (29/12/2026)
+- Calendario (Alt + A), consultar aporte y stock (Alt + P), motivo de dispensas sin entregar, Informes y avisos del equipo. Se prenden o apagan en Módulos. Sin SQL nuevo y sin tocar datos.
+- Tema claro: los carteles y los filtros elegidos se veían negro sobre negro; ya se leen.
