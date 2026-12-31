@@ -2,7 +2,7 @@
   "name": "Medicinal Terps · Sistema VB ONG",
   "short_name": "Medicinal Terps",
   "description": "Sistema de gestión de la fundación (uso exclusivo del equipo).",
-  "id": "./?app=equipo",
+  "id": "/?app=equipo&de=medicinal-terps",
   "start_url": "./index.html?app=equipo#/acceso",
   "scope": "./",
   "display": "standalone",
